@@ -24,10 +24,14 @@
     const n = $('astuce'); if (n) {
       if (r > 0) n.textContent = `Partie reçue : elle est chez Joueur ${r}.`; else if (r === '-1') n.textContent = 'Les trois joueurs ont déjà une partie. Efface-en une dans Réglages, puis rouvre le lien.'; else if (r === '-2') n.textContent = 'Ce lien de partie est incomplet. Copie-le en entier, puis réessaie.';
       else if (ios && !appli) n.textContent = 'Pour garder ta partie et jouer en plein écran : touche Partager, puis « Sur l’écran d’accueil ».'; n.hidden = !n.textContent;
+      const toile = document.createElement('canvas'); if (!toile.getContext('webgl2') && !toile.getContext('webgl')) { n.textContent = 'Ce navigateur ne sait pas afficher la 3D. Ouvre le lien dans Safari.'; n.hidden = false; }
     }
     const dire = t => { $('partieMot').textContent = t; };
     $('copierPartie').onclick = async () => { const o = lire(joueur()); if (vide(o)) return dire('Ce joueur n’a pas encore de partie.'); const t = `${location.origin}${location.pathname}#partie=${coder(o)}`; try { await navigator.clipboard.writeText(t); dire('Copiée. Ouvre le lien sur l’autre appareil, ou touche « Coller une partie » là-bas.'); } catch { prompt('Copie ce lien :', t); } };
-    $('collerPartie').onclick = async () => { let t = ''; try { t = await navigator.clipboard.readText(); } catch { t = prompt('Colle ici le lien de la partie :') || ''; } const o = decoder(t); if (!o) return dire('Je ne trouve pas de partie dans ce que tu as copié.'); const j = recevoir(o); if (j === 0) return dire('Cette partie est déjà là.'); if (j < 0) return dire('Les trois joueurs ont déjà une partie. Efface-en une d’abord.'); dire(`Partie reçue chez Joueur ${j}.`); setTimeout(() => location.reload(), 900); };
+    const coller = async dire => { let t = ''; try { t = await navigator.clipboard.readText(); } catch { t = prompt('Colle ici le lien de la partie :') || ''; } const o = decoder(t); if (!o) return dire('Je ne trouve pas de partie dans ce que tu as copié. Copie le lien en entier, puis réessaie.'); const j = recevoir(o); if (j === 0) return dire('Cette partie est déjà là.'); if (j < 0) return dire('Les trois joueurs ont déjà une partie. Efface-en une d’abord.'); dire(`Partie reçue chez Joueur ${j}.`); setTimeout(() => location.reload(), 900); };
+    $('collerPartie').onclick = () => coller(dire);
+    // accueil sans aucune partie : on peut reprendre celle d'un autre appareil avant de commencer
+    const rep = $('reprendre'); rep.hidden = [1, 2, 3].some(j => !vide(lire(j))); rep.onclick = () => coller(m => { n.textContent = m; n.hidden = false; });
   });
   window.partieCode = { coder, decoder, recevoir };
 })();

@@ -17,6 +17,7 @@ Sans caméra, « Jouer sans caméra » ouvre une arène en 3D.
 
 - 150 Ultramorphes, 10 dresseurs, 5 Alphas et un légendaire. À partir de 4 ans.
 - Gratuit, sans publicité, sans compte. L'image de la caméra et la partie restent sur le téléphone.
+- Pour changer d'appareil : Réglages, « Copier ma partie », puis « J'ai déjà une partie » sur l'accueil de l'autre appareil.
 - Pour les parents : dégagez le sol, éloignez-vous des escaliers et surveillez les plus petits, qui jouent les yeux sur l'écran.
 
 ## Droits
